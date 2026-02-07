@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student | Engagement Monitor</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- MediaPipe Face Detection -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/face_detection.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <h2>Student Dashboard</h2>
+      <span class="status-badge neutral" id="engagementStatus">
+        Neutral
+      </span>
+    </header>
+
+    <!-- CLASS JOIN -->
+    <section class="card">
+      <h3>Join Class</h3>
+      <input type="text" id="classCode" placeholder="Enter Class Code">
+      <button onclick="joinClass()">Join</button>
+    </section>
+
+    <!-- CAMERA CONSENT -->
+    <section class="card">
+      <h3>Camera Access</h3>
+      <p class="privacy-note">
+        Camera is used only for real-time engagement analysis.  
+        No video or images are stored.
+      </p>
+      <button onclick="startCamera()">Allow Camera Access</button>
+
+      <video id="video" autoplay muted playsinline class="video-box"></video>
+    </section>
+
+    <!-- MANUAL FEEDBACK -->
+    <section class="card">
+      <h3>Learning Feedback</h3>
+
+      <div class="feedback-buttons">
+        <button class="green" onclick="sendFeedback('understand')">
+          👍 Understand
+        </button>
+        <button class="yellow" onclick="sendFeedback('confused')">
+          😕 Confused
+        </button>
+        <button class="red" onclick="sendFeedback('not_understand')">
+          ❌ Not Understand
+        </button>
+      </div>
+
+      <textarea 
+        id="confusionText" 
+        placeholder="If confused, mention the topic (optional)">
+      </textarea>
+
+      <button onclick="sendConfusionText()">Send Feedback</button>
+    </section>
+
+  </div>
+
+  <!-- Firebase + Student Logic -->
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/student.js"></script>
+
+</body>
+</html>
+
+<section class="card">
+  <h3>Suggestions / Feedback</h3>
+  <textarea id="suggestionText" placeholder="Type your suggestion here"></textarea>
+  <button onclick="sendSuggestion()">Send Suggestion</button>
+</section>

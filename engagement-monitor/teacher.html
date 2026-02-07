@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher | Engagement Monitor</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <h2>Teacher Dashboard</h2>
+      <span class="alert-badge" id="alertBadge">
+        Class Stable
+      </span>
+    </header>
+
+    <!-- CLASS CONTROL -->
+    <section class="card">
+      <h3>Class Session</h3>
+      <p><strong>Class Code:</strong> <span id="classCode">----</span></p>
+      <button onclick="generateClassCode()">Generate New Code</button>
+    </section>
+
+    <!-- ENGAGEMENT OVERVIEW -->
+    <section class="card">
+      <h3>Live Engagement Status</h3>
+
+      <div class="engagement-grid">
+        <div class="engage-box green">
+          <h4>Engaged</h4>
+          <span id="engagedPercent">0%</span>
+        </div>
+
+        <div class="engage-box yellow">
+          <h4>Neutral</h4>
+          <span id="neutralPercent">0%</span>
+        </div>
+
+        <div class="engage-box red">
+          <h4>Disengaged</h4>
+          <span id="disengagedPercent">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFUSION TOPICS -->
+    <section class="card">
+      <h3>Topic-wise Confusion</h3>
+      <ul id="confusionList" class="list-box">
+        <!-- Filled dynamically -->
+      </ul>
+    </section>
+
+    <!-- STUDENT SUGGESTIONS -->
+    <section class="card">
+      <h3>Student Suggestions</h3>
+      <ul id="suggestionList" class="list-box">
+        <!-- Filled dynamically -->
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- Firebase + Teacher Logic -->
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/teacher.js"></script>
+
+</body>
+</html>
+<section class="card">
+  <h3>Teacher Camera (for demo / testing)</h3>
+  <video id="teacherVideo" autoplay muted playsinline class="video-box"></video>
+  <button onclick="startTeacherCamera()">Allow Camera Access</button>
+</section>
